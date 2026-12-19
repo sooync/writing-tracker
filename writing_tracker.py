@@ -34,17 +34,15 @@ for i, word in enumerate(progress["words"]):
             print("try again")
         else: break
     progress["next_index"] = i+1
-    save_progress(progress)
     if ans == "n":
         progress["unfamiliar"].append(word)
-        save_progress(progress)
     elif ans == "q":
         progress["next_index"] = i
         save_progress(progress)
         break
-else:
-    progress["next_index"] = len(progress["words"])
     save_progress(progress)
+else:
+    print("done")
 
 
      
