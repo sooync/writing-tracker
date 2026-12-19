@@ -1,17 +1,17 @@
 import json
 import os
 
-def load_progress():
-    with open("save.json", encoding="utf-8") as f:
+def load_words():
+    with open("save_words.json", encoding="utf-8") as f:
         loaded = json.load(f)
     return loaded
 
-def save_progress(progress):
-     with open("save.json", "w", encoding="utf-8") as f:
+def save_words(progress):
+     with open("save_words.json", "w", encoding="utf-8") as f:
             json.dump(progress, f, ensure_ascii=False, indent=2)
 
-if os.path.exists("save.json"):
-    progress = load_progress()
+if os.path.exists("save_words.json"):
+    progress = load_words()
 else:
     progress = {
         "words":[],
@@ -38,9 +38,9 @@ for i, word in enumerate(progress["words"]):
         progress["unfamiliar"].append(word)
     elif ans == "q":
         progress["next_index"] = i
-        save_progress(progress)
+        save_words(progress)
         break
-    save_progress(progress)
+    save_words(progress)
 else:
     print("done")
 
