@@ -19,7 +19,7 @@ def classify_words():
             "next_index": 0, 
             "unfamiliar": [],
         }
-        with open("test_words.txt", encoding="utf-8") as f:
+        with open("oxford5000.txt", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if line =="":
