@@ -2,4 +2,6 @@ save_words.json
 save_paras.json
 test_words.txt
 oxford5000.txt
+__pycache__/
+quizlet.txt
 .venv/
