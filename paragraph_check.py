@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import string
+from datetime import date
 
 nlp = spacy.load("en_core_web_sm")
 
@@ -26,7 +27,7 @@ def analyze_para(nlp, text):
     original = set()
     lemmas = set()
     for word in text.split():
-        word.strip(string.punctuation + "“”‘’—").lower()
+        word = word.strip(string.punctuation + "“”‘’—").lower()
         original.add(word)
 
     for token in doc:
@@ -45,20 +46,23 @@ if os.path.exists("save_paras.json"):
     paragraphs = load_paras()
 else:
     paragraphs = []
-    save_paras(paragraphs)
 
 text = input("paste your paragraph: ")
-paragraphs["paras"].append(text)
+word_count, original, lemmas = analyze_para(nlp, text)
+used = sorted(unfamiliar & (original | lemmas))
+
+paragraph = {
+    "id": len(paragraphs)+1,
+    "date": date.today().isoformat(),
+    "text": text,
+    "word_count":word_count,
+    "used":used,
+    "used_count":len(used),
+    }
+paragraphs.append(paragraph)
 save_paras(paragraphs)
 
-word_count = analyze_para(nlp, text)[0]
-original = analyze_para(nlp, text)[1]
-lemmas = analyze_para(nlp, text)[2]
-used = unfamiliar & original | unfamiliar & lemmas
-paragraphs["new_vocab"].append(list(used))
-save_paras(paragraphs)
-
-print(sorted(used))
+print(used)
 if len(used)>=2:
     print("PASS")
 else: print("not yet")
